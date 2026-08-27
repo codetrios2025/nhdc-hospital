@@ -13,6 +13,8 @@ import { CiMenuBurger } from "react-icons/ci";
 import BookingForm from "../../Booking/BookingForm";
 import { FiClock } from "react-icons/fi";
 import useWebsite from "../../../hooks/useWebsite";
+import emrgency from '../../../assets/images/emrgency.webp'
+import desktopicon from '../../../assets/images/desktopicon.webp'
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
@@ -53,9 +55,16 @@ const Header = () => {
               <Col>
                 <address>
                   <ul>
+                     <li className={Style.desktopicon}>
+                      <div className={Style.icon}>
+                          <img src={desktopicon} alt="24/7" />
+                        </div>
+                    </li>
                     {contact && 
+                   
                     <li>
                       <a href={`mailto:${contact?.email}`} aria-label="Email Namokar Hospital">
+                        
                         <div className={Style.icon}>
                           <IoIosMail />
                         </div>
@@ -82,8 +91,11 @@ const Header = () => {
                         <div className={Style.icon}>
                           <FiClock />
                         </div>
+                         <div className={Style.icon247}>
+                          <img src={emrgency} alt="24/7" />
+                        </div>
                         <div>
-                          <p>Mon to Sat: {contact?.workingHours?.mondaySaturday?.morning} , {contact?.workingHours?.mondaySaturday?.evening}{" "}</p>
+                          <p>OPD Time : Mon to Sat: {contact?.workingHours?.mondaySaturday?.morning} , {contact?.workingHours?.mondaySaturday?.evening}{" "}</p>
                           <p> Sun: {contact?.workingHours?.sunday?.morning}</p>
                         </div>
                       </li>
